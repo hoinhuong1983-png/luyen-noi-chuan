@@ -117,11 +117,11 @@ const M=[
 {id:'nl',name:'N – L',hot:1,a:'n',b:'l',pic:NOSE,tipT:'Mẹo phân biệt N và L',tips:[
  'N: đầu lưỡi chạm chân răng trên, hơi đi ra đường mũi.','L: đầu lưỡi cong lên chạm lợi trên, hơi đi ra hai bên lưỡi, không qua mũi.','Thử bịt mũi: nói được “la” nhưng không nói được “na”. Nếu bịt mũi vẫn nói “na” thì bạn đang đọc thành L.','Đọc chậm, kéo dài âm đầu: “nnn…àng”, “lll…àng”.'],
  lessons:[
- {n:'Âm đơn',t:'pair',d:P('na|la,nê|lê,ni|li,no|lo,nô|lô,nu|lu,nơ|lơ,nư|lư,ne|le,nă|lă')},
- {n:'Cặp từ dễ nhầm',t:'pair',d:P('nàng|làng,no|lo,nắm|lắm,năm|lăm,nội|lội,nặng|lặng,nên|lên,nồi|lồi,nai|lai,nông|lông,nối|lối,nòng|lòng,nỗi|lỗi,nửa|lửa,nở|lở,náo|láo,nam|lam,nề|lề,nắng|lắng,nụ cười|lụ cười')},
+ {n:'Cặp từ ngắn',t:'pair',d:P('na|la,no|lo,nê|lê,nặn|lặn,nỡ|lỡ,nọ|lọ,nan|lan,não|lão,nem|lem,nắp|lắp,nạng|lạng,nay|lay')},
+ {n:'Cặp từ dễ nhầm',t:'pair',d:P('nàng|làng,no|lo,nắm|lắm,năm|lăm,nội|lội,nặng|lặng,nên|lên,nồi|lồi,nai|lai,nông|lông,nối|lối,nòng|lòng,nỗi|lỗi,nửa|lửa,nở|lở,náo|láo,nam|lam,nề|lề,nắng|lắng')},
  {n:'Từ có N',t:'item',d:L('nôn nóng;nết na;nõn nà;nắng nôi;nấu nướng;núi non;nương náu;nũng nịu;quả na;cái nón;con nai;nước')},
  {n:'Từ có L',t:'item',d:L('lo lắng;long lanh;lấp lánh;lung linh;lạnh lẽo;lá lúa;lười lĩnh;lăn lóc;cái lò;con lợn;lên lớp;làng')},
- {n:'Từ có cả N và L',t:'item',d:L('năng lượng;năng lực;nóng lòng;nước lã;lúa nếp;làm nông;nồi lẩu;náo loạn;lời nói;lên nương;nón lá;lòng nước')},
+ {n:'Từ có cả N và L',t:'item',d:L('năng lượng;năng lực;nóng lòng;nước lã;lúa nếp;làm nông;nồi lẩu;náo loạn;lời nói;lên nương;nón lá;nước lọc')},
  {n:'Câu ngắn',t:'item',d:L('Nồi lẩu nóng lắm.;Nàng Lan về làng.;Năm nay lúa nếp lên cao.;Nắng lên, lá non lấp lánh.;Bà nội luộc nồi lạc.;Lan nói lời nào cũng nhẹ nhàng.;Nước lũ lên, nông dân lo lắng.;Con nai nằm nghỉ dưới lùm lá.;Mẹ nấu nồi nước lá.;Lúc nào Long cũng lễ phép.')},
  {n:'Câu dài, ca dao',t:'item',d:L('Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng.;Nồi đồng nấu ốc, nồi đất nấu ếch.;Nói lời thì giữ lấy lời, đừng như con bướm đậu rồi lại bay.;Lá lành đùm lá rách.;Nước lên lúc nào, lúa lên lúc ấy.;Năm nay làng nọ lại làm lễ lên lão.')},
  {n:'Vè, câu đố',t:'item',d:L('Nàng Lan lên nương / Lúa non lên luống / Nắng lên nóng nực / Nàng Lan nghỉ ngơi.;Quả na, chiếc lá / Na nằm, lá lay / Lá non lấp lánh / Na lớn nặng tay.;Đố bé: cái gì đội trên đầu, che mưa che nắng? Là cái nón lá.;Đố bé: quả gì nhiều mắt, ăn vào ngọt lịm? Là quả na.;Đố bé: cái gì để nấu cơm, nấu nước? Là cái nồi.')},
@@ -137,20 +137,20 @@ const M=[
  lessons:[{n:'Cặp từ',t:'pair',d:P('ra|da,rừng|dừng,rời|dời,rán|gián,rao|dao,rỗ|giỗ,rạ|dạ,rung|dung,rì|dì,rẻ|dẻ')},
  {n:'Câu',t:'item',d:L('Rừng rậm rì rào.;Rổ rá rất rẻ.;Ông rao bán dao dưới gốc dừa.;Gió reo rì rào ngoài ruộng.')},{n:'Đố tai',t:'quiz',from:0}]},
 {id:'vd',name:'V – D',a:'v',b:'d',tipT:'Mẹo đọc V',tips:['V: răng trên chạm nhẹ môi dưới, rồi đẩy hơi ra.','D: môi không chạm răng, lưỡi chạm lợi trên.','Nhìn gương khi đọc “vâng”: phải thấy răng chạm môi.'],
- lessons:[{n:'Cặp từ',t:'pair',d:P('vâng|dâng,vừa|dừa,vài|dài,vân|dân,vỗ|dỗ,về|dề,vải|dải,vẻ|dẻ')},
+ lessons:[{n:'Cặp từ',t:'pair',d:P('vâng|dâng,vừa|dừa,vài|dài,vân|dân,vỗ|dỗ,vải|dải,vẻ|dẻ')},
  {n:'Câu',t:'item',d:L('Vâng, con về ngay.;Vịt vàng bơi về vườn.;Vui vẻ và vâng lời.')},{n:'Đố tai',t:'quiz',from:0}]},
 {id:'cuoi',name:'Âm cuối n – ng, t – c',a:'-n/-t',b:'-ng/-c',tipT:'Mẹo đọc âm cuối',tips:['-n, -t: cuối tiếng đầu lưỡi chạm lợi trên.','-ng, -c: cuối tiếng cuống lưỡi nâng lên chạm vòm, miệng mở.','Đọc chậm từng tiếng, giữ khẩu hình cuối một nhịp.'],
  lessons:[{n:'N – NG cuối',t:'pair',d:P('lan|lang,tan|tang,bàn|bàng,hàn|hàng,đan|đang,ván|váng,khăn|khăng')},
- {n:'T – C cuối',t:'pair',d:P('mát|mác,bát|bác,hạt|hạc,mắt|mắc,cắt|cắc,tát|tác,lát|lác')},
+ {n:'T – C cuối',t:'pair',d:P('mát|mác,bát|bác,hạt|hạc,mắt|mắc,tắt|tắc,tát|tác,lát|lác')},
  {n:'Câu',t:'item',d:L('Bác bán bát canh.;Lan làm bàn bằng gỗ.;Mắt mẹ sáng long lanh.')},{n:'Đố tai',t:'quiz',from:0}]},
 {id:'dau',name:'Âm đầu',a:'b',b:'đ',pic:PIC('b','đ','bờ','đờ'),tipT:'Đọc chuẩn các âm đầu',tips:['Đọc tên âm trước, rồi đọc từ ví dụ.','Nhìn gương để thấy môi, lưỡi, răng khi đọc.','Âm nào khó thì quay lại tập nhiều lần.'],
  lessons:[{n:'Bảng âm đầu',t:'item',d:L('b – bà;c – cá;k – kẹo;q – quả;ch – chó;d – dê;đ – đá;g – gà;gh – ghế;gi – giỏ;h – hoa;kh – khế;l – lá;m – mẹ;n – nón;ng – ngựa;ngh – nghé;nh – nhà;p – pin;ph – phở;r – rổ;s – sao;t – tôm;th – thỏ;tr – trăng;v – voi;x – xe')}]},
 {id:'nguyen',name:'Nguyên âm',a:'ă',b:'â',pic:PIC('ă','â','ngắn, miệng mở','ngắn, miệng hẹp'),tipT:'Đọc chuẩn nguyên âm',tips:['Mở miệng rộng với a, ă; hẹp dần với â, ơ.','Tròn môi với o, ô, u; không tròn môi với ơ, ư.','Vần đôi iê, uô, ươ: lướt từ âm đầu sang âm sau.'],
  lessons:[{n:'Nguyên âm đơn',t:'item',d:L('a – ca;ă – ăn;â – âm;e – em;ê – ếch;i – in;y – y tá;o – ong;ô – ô tô;ơ – ơi;u – ủ;ư – sư tử')},
  {n:'Vần đôi',t:'item',d:L('iê – tiên;yê – yên;uô – muối;ươ – lươn;ia – mía;ua – cua;ưa – mưa;uy – thủy;uyên – khuyên;oai – ngoài')},
- {n:'Cặp dễ nhầm',t:'pair',d:P('o|ô,ơ|â,ư|u,ăn|ân,ơn|ân,ia|iê')}]},
+ {n:'Cặp dễ nhầm',t:'pair',d:P('to|tô,cỏ|cổ,thư|thu,sơn|sân,chăn|chân,mía|miến')}]},
 {id:'thanh',name:'Thanh điệu, hỏi – ngã',a:'?',b:'~',pic:PIC('ả','ã','xuống rồi lên','lên, gãy giữa'),tipT:'Mẹo đọc dấu thanh',tips:['Không dấu: giọng ngang. Huyền: thấp, đi xuống nhẹ.','Sắc: lên cao. Nặng: xuống thấp, dừng gọn.','Hỏi: giọng đi xuống rồi vòng lên nhẹ. Ngã: giọng lên, gãy giữa chừng rồi vút lên.'],
- lessons:[{n:'Sáu thanh',t:'item',d:L('ma, mà, mả, mã, má, mạ;ba, bà, bả, bã, bá, bạ;la, là, lả, lã, lá, lạ;na, nà, nả, nã, ná, nạ')},
+ lessons:[{n:'Sáu thanh',t:'item',d:L('ma, mà, mả, mã, má, mạ;ba, bà, bả, bã, bá, bạ;la, là, lả, lã, lá, lạ')},
  {n:'Hỏi – ngã',t:'pair',d:P('nghỉ|nghĩ,mở|mỡ,sửa|sữa,cổ|cỗ,bảo|bão,vẻ|vẽ,lả|lã,nửa|nữa')},
  {n:'Câu',t:'item',d:L('Bé nghỉ ngơi rồi nghĩ ra trò mới.;Mẹ mở hộp sữa cho bé.;Sau cơn bão, bố bảo con dọn nhà.')},{n:'Đố tai',t:'quiz',from:1}]}
 ];
@@ -161,9 +161,8 @@ let store={};try{store=JSON.parse(localStorage.getItem('luyennoi.v1')||'{}')}cat
 const save=()=>{try{localStorage.setItem('luyennoi.v1',JSON.stringify(store))}catch(e){}};
 let mi=0,li=0,ii=0,tts=null,dict=null,viVoice=null,recURL=null,mr=null,quizAns=null,score=[0,0];
 
-function loadVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();viVoice=v.find(x=>/^vi/i.test(x.lang))||null}
+function loadVoice(){if(!('speechSynthesis' in window))return;const sc=x=>(/natural|online|neural/i.test(x.name)?4:0)+(/google/i.test(x.name)?2:0)+(/hoaimy|hoai my|linh|an\b/i.test(x.name)?1:0);viVoice=speechSynthesis.getVoices().filter(x=>/^vi/i.test(x.lang)).sort((a,b)=>sc(b)-sc(a))[0]||null}
 loadVoice();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=loadVoice;
-window.claude?.use?.('tts').then(t=>tts=t).catch(()=>{});
 window.claude?.use?.('dictation').then(d=>{dict=d;if(d){$('bCheck').classList.remove('hide');setup()}}).catch(()=>{});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function webDict(){let r=null,ps=null,fs=null,ss=null;return{
@@ -180,13 +179,16 @@ const items=()=>les().t==='quiz'?mod().lessons[les().from].d:les().d;
 const key=()=>mod().id+'.'+li;
 function colorNL(s){if(mod().id!=='nl')return esc(s);
  return esc(s).replace(/(^|[\s\/,.?–-])([nNlL])(?![gGhH])/g,(m,p,c)=>p+`<b class="${/n/i.test(c)?'cn':'cl'}">${c}</b>`)}
+function curKey(){const it=items()[ii];return les().t==='quiz'?'':(les().t==='pair'?it.join('|'):it)}
 function speakText(){const it=items()[ii];return les().t==='pair'?it.join('. ')+'.':it.replace(/ \/ /g,'. ').replace(/ – /g,', ')}
 function msg(t,el='msg'){const m=$(el);m.innerHTML=t;m.classList.toggle('show',!!t)}
 
+let REC={},player=new Audio();
+fetch('audio/list.json').then(r=>r.ok?r.json():{}).then(j=>REC=j||{}).catch(()=>{});
 async function speak(text,slow){
+ const f=REC[curKey()];if(f){player.src='audio/'+encodeURIComponent(f);player.playbackRate=slow?.7:1;player.preservesPitch=true;try{await player.play();return}catch(e){}}
  if('speechSynthesis' in window&&viVoice){speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.voice=viVoice;u.lang=viVoice.lang;u.rate=slow?.55:.85;speechSynthesis.speak(u);return}
- if(tts){try{await tts.speak(text,{language:'vi',rate:slow?.7:.95})}catch(e){if(e&&e.code==='not_granted')tts=null;msg('Chưa phát được giọng mẫu. Bạn bấm lại thử nhé.')}return}
  msg('Máy này chưa có giọng đọc tiếng Việt. Trên điện thoại Android, bạn cài “Dịch vụ giọng nói của Google” và tải tiếng Việt; trên iPhone, vào Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt.')}
 
 function renderTabs(){
@@ -215,7 +217,7 @@ $('next').onclick=()=>{if(les().t==='quiz'){newQuiz();return}ii=(ii+1)%items().l
 $('bListen').onclick=()=>speak(speakText(),0);
 $('bSlow').onclick=()=>speak(speakText(),1);
 $('bOk').onclick=()=>{const k=key();store[k]=store[k]||{};if(store[k][ii])delete store[k][ii];else store[k][ii]=1;save();if(store[k][ii]&&ii<items().length-1){ii++}render()};
-$('qPlay').onclick=()=>{const it=JSON.parse($('quiz').dataset.p);speak(it[quizAns],0)};
+$('qPlay').onclick=()=>{const it=JSON.parse($('quiz').dataset.p),w=it[quizAns];if(REC[w]){player.src='audio/'+encodeURIComponent(REC[w]);player.play().catch(()=>{});return}speak(w,0)};
 $('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.i===quizAns;score[1]++;if(ok)score[0]++;
  b.classList.add(ok?'good':'bad');const it=JSON.parse($('quiz').dataset.p);
  msg(ok?'Đúng rồi! Bấm “Tiếp” để nghe từ khác.':`Chưa đúng. Máy đọc “<b>${esc(it[quizAns])}</b>”. Nghe lại rồi bấm “Tiếp”.`,'qmsg');$('pos').textContent=`Đúng ${score[0]} / ${score[1]} lần`};
