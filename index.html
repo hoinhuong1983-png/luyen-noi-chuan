@@ -223,17 +223,36 @@ $('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+
  msg(ok?'Đúng rồi! Bấm “Tiếp” để nghe từ khác.':`Chưa đúng. Máy đọc “<b>${esc(it[quizAns])}</b>”. Nghe lại rồi bấm “Tiếp”.`,'qmsg');$('pos').textContent=`Đúng ${score[0]} / ${score[1]} lần`};
 
 /* Ghi âm */
-function resetRec(){if(mr&&mr.state==='recording')mr.stop();if(recURL)URL.revokeObjectURL(recURL);recURL=null;$('mine').classList.add('hide');$('bRec').classList.remove('rec');$('bRec').querySelector('span').textContent='Ghi âm giọng tôi'}
-function showRec(blob){if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(blob);$('aud').src=recURL;$('mine').classList.remove('hide');msg('Đã ghi xong. Bấm nút ▶ để nghe lại giọng mình, rồi bấm “Nghe mẫu” để so sánh.')}
+let recGen=0,recOn=false,opening=false,recStream=null,recTimer=null,recT0=0;
+const recLbl=t=>$('bRec').querySelector('span').textContent=t;
+function relMic(){if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null}}
+function stopRec(){if(mr&&mr.state!=='inactive'){try{mr.requestData()}catch(e){}try{mr.stop()}catch(e){finishRec()}}else finishRec()}
+function finishRec(){recOn=false;clearInterval(recTimer);relMic();$('bRec').classList.remove('rec');recLbl(recURL?'Ghi âm lại':'Ghi âm giọng tôi')}
+function resetRec(){recGen++;opening=false;if(recOn){mr&&(mr.onstop=null);stopRec()}if(recURL)URL.revokeObjectURL(recURL);recURL=null;$('aud').removeAttribute('src');$('mine').classList.add('hide');finishRec()}
+function showRec(blob){if(!blob||!blob.size){msg('Chưa ghi được tiếng. Bạn bấm “Ghi âm” và đọc lại nhé.');return}
+ if(recURL)URL.revokeObjectURL(recURL);recURL=URL.createObjectURL(blob);const a=$('aud');a.src=recURL;a.load();$('mine').classList.remove('hide');recLbl('Ghi âm lại');msg('Đã ghi xong. Bấm nút ▶ để nghe lại giọng mình, rồi bấm “Nghe mẫu” để so sánh. Muốn ghi lần nữa thì bấm “Ghi âm lại”.')}
 $('file').onchange=e=>{const f=e.target.files[0];if(f)showRec(f);e.target.value=''};
+const fileWay=()=>{$('file').click();msg('Máy sẽ mở trình ghi âm của điện thoại. Ghi xong bấm “Xong/Dùng” để quay lại đây nghe.')};
 $('bRec').onclick=async()=>{
- if(mr&&mr.state==='recording'){mr.stop();return}
+ if(opening)return;
+ if(recOn){stopRec();return}
+ if(dict&&$('bCheck').classList.contains('on'))dict.stop().catch(()=>{});
+ try{speechSynthesis.cancel()}catch(e){}try{player.pause()}catch(e){}try{$('aud').pause()}catch(e){}
  const allowed=!document.featurePolicy||document.featurePolicy.allowsFeature('microphone');
- if(!allowed||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('file').click();msg('Máy sẽ mở trình ghi âm của điện thoại. Ghi xong bấm “Xong/Dùng” để quay lại đây nghe.');return}
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);
-  mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());$('bRec').classList.remove('rec');$('bRec').querySelector('span').textContent='Ghi âm lại';showRec(new Blob(ch,{type:mr.mimeType}))};
-  mr.start();$('bRec').classList.add('rec');$('bRec').querySelector('span').textContent='Đang ghi… bấm để dừng';msg('Hãy đọc to, rõ ràng.')}
- catch(e){$('file').click();msg('Máy sẽ mở trình ghi âm của điện thoại. Ghi xong bấm “Xong/Dùng” để quay lại đây nghe.')}
+ if(!allowed||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){fileWay();return}
+ opening=true;recLbl('Đang mở micro…');const g=recGen;
+ try{relMic();recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});if(g!==recGen){relMic();return}opening=false;recOn=true;
+  const ch=[],type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  const r=new MediaRecorder(recStream,type?{mimeType:type}:undefined);mr=r;
+  r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=()=>{finishRec();showRec(new Blob(ch,{type:r.mimeType||type||'audio/webm'}))};
+  r.onerror=()=>{finishRec();msg('Ghi âm bị lỗi, bạn bấm lại nhé.')};
+  r.start(250);recT0=Date.now();$('bRec').classList.add('rec');msg('Hãy đọc to, rõ ràng. Đọc xong bấm nút đỏ để dừng.');
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-recT0)/1000);recLbl('Đang ghi '+s+' giây… bấm để dừng');if(s>=60)stopRec()},250);
+ }catch(e){opening=false;finishRec();
+  if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))msg('Bạn chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ trang, chọn cho phép Micro, rồi tải lại trang.');
+  else if(e&&e.name==='NotReadableError')msg('Micro đang bị ứng dụng khác dùng (cuộc gọi, Zalo…). Bạn tắt ứng dụng đó rồi bấm lại.');
+  else fileWay()}
 };
 
 /* Máy chấm thử */
@@ -252,6 +271,7 @@ function grade(){
   return `<li>“${esc(w)}” máy nghe thành “${esc(g)}”${nl?' → bạn đang đọc <b>N</b> thành <b>L</b>, nhớ cho hơi ra mũi.':ln?' → bạn đang đọc <b>L</b> thành <b>N</b>, nhớ không cho hơi ra mũi.':''}</li>`}).join('');
  msg('<b>Chưa đúng hết, tập thêm nhé:</b><ul style="margin:6px 0 0;padding-left:20px">'+hint+'</ul>')}
 $('bCheck').onclick=()=>{if(!dict)return;if($('bCheck').classList.contains('on')){dict.stop().catch(()=>{});return}
+ if(recOn){mr&&(mr.onstop=()=>finishRec());stopRec()}relMic();
  heard='';msg('Hãy đọc to, rõ ràng…');dict.start().catch(e=>{if(e&&e.code==='not_granted'){$('bCheck').classList.add('hide')}msg('Máy chưa nghe được. Bạn thử lại nhé.')});
  clearTimeout(timer);timer=setTimeout(()=>{if($('bCheck').classList.contains('on'))dict.stop().catch(()=>{})},items()[ii].length>30?12000:5000)};
 
