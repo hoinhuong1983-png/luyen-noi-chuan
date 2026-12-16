@@ -185,11 +185,18 @@ function msg(t,el='msg'){const m=$(el);m.innerHTML=t;m.classList.toggle('show',!
 
 let REC={},player=new Audio();
 fetch('audio/list.json').then(r=>r.ok?r.json():{}).then(j=>REC=j||{}).catch(()=>{});
+const NOVOICE='Máy chưa phát được giọng tiếng Việt. Bạn kiểm tra: 1) Âm lượng điện thoại đã bật, không để im lặng. 2) Android: vào Cài đặt › Quản lý chung › Chuyển văn bản thành giọng nói, chọn công cụ của Google và tải giọng Tiếng Việt. 3) iPhone: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt, tải giọng Linh. 4) Máy tính: mở trang bằng Microsoft Edge (có sẵn giọng Hoài My).';
+let utt=null;
 async function speak(text,slow){
  const f=REC[curKey()];if(f){player.src='audio/'+encodeURIComponent(f);player.playbackRate=slow?.7:1;player.preservesPitch=true;try{await player.play();return}catch(e){}}
- if('speechSynthesis' in window&&viVoice){speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.voice=viVoice;u.lang=viVoice.lang;u.rate=slow?.55:.85;speechSynthesis.speak(u);return}
- msg('Máy này chưa có giọng đọc tiếng Việt. Trên điện thoại Android, bạn cài “Dịch vụ giọng nói của Google” và tải tiếng Việt; trên iPhone, vào Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt.')}
+ if(!('speechSynthesis' in window)){msg(NOVOICE);return}
+ const ss=speechSynthesis;loadVoice();
+ try{if(ss.speaking||ss.pending)ss.cancel();ss.resume()}catch(e){}
+ const u=new SpeechSynthesisUtterance(text);utt=u;u.lang=viVoice?viVoice.lang:'vi-VN';if(viVoice)u.voice=viVoice;u.rate=slow?.55:.85;u.volume=1;
+ let started=false;u.onstart=()=>{started=true;msg('')};u.onerror=e=>{if(!started&&e.error!=='interrupted'&&e.error!=='canceled')msg(NOVOICE)};
+ ss.speak(u);
+ setTimeout(()=>{if(!started&&!ss.speaking)msg(NOVOICE)},2500);
+}
 
 function renderTabs(){
  $('mods').innerHTML=M.map((m,i)=>`<button role="tab" aria-selected="${i===mi}" class="${i===mi?'on':''}" data-i="${i}">${esc(m.name)}${m.hot?'<span class="tag">Nhiều bài</span>':''}</button>`).join('');
